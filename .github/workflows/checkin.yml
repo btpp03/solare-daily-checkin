@@ -1,0 +1,27 @@
+name: solare-checkin
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [solare-checkin]
+  schedule:
+    - cron: "10 20 * * *" # 04:10 北京时间（UTC+8）—— 外部腿（cron-job.org）才是主力，GA 原生 schedule 常不 fire
+
+concurrency:
+  group: solare-checkin
+  cancel-in-progress: false
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: checkin
+        env:
+          SOLARE_LOGIN: ${{ secrets.SOLARE_LOGIN }}
+          SOLARE_PASSWORD: ${{ secrets.SOLARE_PASSWORD }}
+        run: python solare_checkin.py
