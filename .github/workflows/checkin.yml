@@ -24,4 +24,5 @@ jobs:
         env:
           SOLARE_LOGIN: ${{ secrets.SOLARE_LOGIN }}
           SOLARE_PASSWORD: ${{ secrets.SOLARE_PASSWORD }}
+          NONE_CAP_KEY: ${{ secrets.NONE_CAP_KEY }}
         run: python solare_checkin.py
